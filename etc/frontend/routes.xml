@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="monobank_installments" frontName="monobank_installments">
+            <module name="Kozar_MonobankInstallments"/>
+        </route>
+        <route id="monobank" frontName="monobank">
+            <module name="Kozar_MonobankInstallments" before="Kozar_Monobank"/>
+        </route>
+    </router>
+</config>

@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="payment">
+            <group id="monobank" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Monobank Payment</label>
+                <group id="monobank_installments" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Monobank Installments Payment</label>
+                    <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                        <label>Enabled</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <config_path>payment/monobank_installments/active</config_path>
+                    </field>
+
+                    <field id="api_url" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>API Url</label>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                        <validate>required-entry validate-url</validate>
+                        <config_path>payment/monobank_installments/api_url</config_path>
+                        <comment><![CDATA[<p>За замовчуванням: <a href="https://u2-demo-ext.mono.st4g3.com" target="_blank">https://u2-demo-ext.mono.st4g3.com</a></p>]]></comment>
+                    </field>
+
+                    <field id="title" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Title</label>
+                        <config_path>payment/monobank_installments/title</config_path>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                    </field>
+
+                    <field id="store_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>Store ID</label>
+                        <validate>required-entry</validate>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                        <config_path>payment/monobank_installments/store_id</config_path>
+                        <comment><![CDATA[<p>Store ID отримується від Monobank для оплати частинами</p>]]></comment>
+                    </field>
+
+                    <field id="secret_key" translate="label" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>Secret Key</label>
+                        <validate>required-entry</validate>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                        <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                        <config_path>payment/monobank_installments/secret_key</config_path>
+                        <comment><![CDATA[<p>Секретний ключ для підпису запитів до API</p>]]></comment>
+                    </field>
+
+                    <field id="min_amount" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>Minimum Order Amount</label>
+                        <validate>validate-number validate-zero-or-greater</validate>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                        <config_path>payment/monobank_installments/min_amount</config_path>
+                        <comment><![CDATA[<p>Мінімальна сума замовлення для відображення способу оплати (в грн)</p>]]></comment>
+                    </field>
+
+                    <field id="max_amount" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>Maximum Order Amount</label>
+                        <validate>validate-number validate-zero-or-greater</validate>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                        <config_path>payment/monobank_installments/max_amount</config_path>
+                        <comment><![CDATA[<p>Максимальна сума замовлення для відображення способу оплати (в грн)</p>]]></comment>
+                    </field>
+
+
+                    <field id="sort_order" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>Sort Order</label>
+                        <config_path>payment/monobank_installments/sort_order</config_path>
+                        <frontend_class>validate-number</frontend_class>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                    </field>
+
+                    <field id="mode" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>Mode</label>
+                        <source_model>Kozar\MonobankInstallments\Model\Source\Options\ModeAction</source_model>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                        <config_path>payment/monobank_installments/mode</config_path>
+                        <comment><![CDATA[<p>API може працювати в режимі тестового середовища. Ця конфігурація лише змінює префікс у замовленнях в Magento 2.</p>]]></comment>
+                    </field>
+
+                    <field id="sandbox_mode_suffix" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="0">
+                        <label>Test Order Suffix</label>
+                        <depends>
+                            <field id="active">1</field>
+                            <field id="mode">sandbox</field>
+                        </depends>
+                        <validate>required-entry validate-data</validate>
+                        <config_path>payment/monobank_installments/sandbox_mode_suffix</config_path>
+                    </field>
+
+                    <field id="enable_log" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
+                        <label>Enable debug log</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <depends>
+                            <field id="active">1</field>
+                        </depends>
+                        <config_path>payment/monobank_installments/enable_log</config_path>
+                    </field>
+                </group>
+            </group>
+        </section>
+    </system>
+</config>

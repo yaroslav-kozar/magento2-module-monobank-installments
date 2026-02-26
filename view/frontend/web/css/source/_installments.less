@@ -1,0 +1,414 @@
+/* ============================
+   PDP main wrapper
+   ============================ */
+.monobank-installments-pdp {
+    margin: 20px 0;
+}
+
+/* ============================
+   PDP row: box (icon+text) + button
+   ============================ */
+.monobank-installments-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.monobank-info-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+/* ============================
+   Badge (icon + number)
+   ============================ */
+.monobank-parts-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: -15px;
+}
+
+.monobank-info-box .monobank-parts-badge {
+    margin-top: 0;
+}
+
+.monobank-icon-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.monobank-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.parts-number {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #1979c3;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.monobank-text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.monobank-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.monobank-info-text {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* ============================
+   PDP Button
+   ============================ */
+.monobank-button-box .monobank-installments-trigger {
+    background: transparent;
+    border: 2px solid #1979c3;
+    color: #1979c3;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.monobank-button-box .monobank-installments-trigger:hover {
+    background: #1979c3;
+    color: #fff;
+}
+
+/* ============================
+   More info link
+   ============================ */
+.monobank-more-info {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.monobank-more-link {
+    font-size: 12px;
+    color: #1979c3;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.monobank-more-link:hover {
+    color: #0d5aa7;
+    text-decoration: none;
+}
+
+/* ============================
+   Modal styles
+   ============================ */
+.monobank-installments-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+}
+
+.monobank-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.monobank-modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 520px;
+    width: 90%;
+    max-height: 85vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.monobank-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #e9ecef;
+    background: #f8f9fa;
+}
+
+.modal-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-monobank-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.monobank-modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.monobank-modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.monobank-modal-close:hover {
+    color: #333;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.monobank-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.monobank-product-info {
+    margin-bottom: 24px;
+    font-size: 16px;
+    text-align: center;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.installment-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.installment-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.installment-option {
+    display: block;
+    padding: 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    background: white;
+}
+
+.installment-option:hover {
+    border-color: #1979c3;
+    box-shadow: 0 4px 12px rgba(25, 121, 195, 0.15);
+}
+
+.installment-option input[type="radio"] {
+    display: none;
+}
+
+.installment-option input[type="radio"]:checked + .option-content {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.installment-option input[type="radio"]:checked ~ .option-check::after {
+    content: '✓';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #1979c3;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(25, 121, 195, 0.3);
+}
+
+.option-content {
+    border-radius: 8px;
+    padding: 8px;
+    transition: all 0.3s ease;
+}
+
+.option-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.parts-count {
+    font-weight: 700;
+    font-size: 18px;
+    color: #333;
+}
+
+.monthly-payment {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1979c3;
+}
+
+.option-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.first-payment,
+.commission {
+    font-size: 13px;
+    color: #666;
+}
+
+.option-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.monobank-modal-footer {
+    padding: 24px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    background: #f8f9fa;
+}
+
+.monobank-modal-footer .action {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.monobank-modal-footer .action.secondary {
+    background: white;
+    color: #6c757d;
+    border: 1px solid #6c757d;
+}
+
+.monobank-modal-footer .action.secondary:hover {
+    background: #6c757d;
+    color: white;
+}
+
+.monobank-modal-footer .action.primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.monobank-modal-footer .action.primary:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+/* ============================
+   Checkout — installment selector spacing
+   ============================ */
+.payment-method-content > .field {
+    margin-bottom: 20px;
+}
+
+/* ============================
+   When modal is open
+   ============================ */
+body.monobank-modal-open {
+    overflow: hidden;
+}
+
+/* ============================
+   Responsive
+   ============================ */
+@media (max-width: 768px) {
+    .monobank-installments-info {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .monobank-button-box .monobank-installments-trigger {
+        width: 100%;
+    }
+
+    .monobank-modal-content {
+        max-width: 95%;
+        margin: 20px;
+    }
+
+    .option-main {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .option-details {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}

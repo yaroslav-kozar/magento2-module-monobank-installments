@@ -1,0 +1,107 @@
+<?php
+/**
+ * @var \Kozar\MonobankInstallments\Block\Product\Installments $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php if ($block->isInstallmentsAvailable()): ?>
+    <div class="monobank-installments-pdp"
+         data-mage-init='{"monobankInstallments": <?= $escaper->escapeHtmlAttr($block->getInstallmentDataJson()) ?>}'>
+
+        <div class="monobank-installments-info">
+            <div class="monobank-info-box">
+                <div class="monobank-parts-badge">
+                    <div class="monobank-icon-wrapper">
+                        <img src="<?= $escaper->escapeUrl($block->getMonobankIconUrl()) ?>"
+                             alt="<?= $escaper->escapeHtmlAttr(__('Monobank')) ?>"
+                             class="monobank-icon">
+                        <span class="parts-number"><?= $escaper->escapeHtml($block->getMaxInstallments()) ?></span>
+                    </div>
+                </div>
+                <div class="monobank-text-content">
+                    <div class="monobank-text">
+                        <strong><?= __('Parts Payment') ?></strong>
+                    </div>
+                    <div class="monobank-text">
+                        <strong><?= __('Monobank') ?></strong>
+                    </div>
+                    <div class="monobank-info-text">
+                        <?= $escaper->escapeHtml(__('from')) ?> <?= $escaper->escapeHtml($block->getMinMonthlyPayment()) ?>/<?= $escaper->escapeHtml(__('month')) ?> | <?= $escaper->escapeHtml($block->getInstallmentsRangeText()) ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="monobank-button-box">
+                <button type="button"
+                        class="monobank-installments-trigger"
+                        title="<?= $escaper->escapeHtmlAttr(__('Choose installment plan')) ?>">
+                    <span><?= $escaper->escapeHtml(__('Choose plan')) ?></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="monobank-more-info">
+            <a href="<?= $escaper->escapeUrl($block->getUrl('zamovljaj-tovari-z-pokupkoju-chastinami-vid-monobank'))?>"
+               target="_blank"
+               class="monobank-more-link">
+                <?= $escaper->escapeHtml(__('Want to know more?')) ?>
+            </a>
+        </div>
+
+        <div class="monobank-installments-modal" style="display: none;">
+            <div class="monobank-modal-overlay"></div>
+            <div class="monobank-modal-content">
+                <div class="monobank-modal-header">
+                    <h3><?= $escaper->escapeHtml(__('Buy in installments')) ?></h3>
+                    <button type="button"
+                            class="monobank-modal-close"
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="monobank-modal-body">
+                    <div class="monobank-product-info">
+                        <span class="product-price">
+                            <?= $escaper->escapeHtml(__('Total price:')) ?>
+                            <strong data-price-amount></strong>
+                        </span>
+                    </div>
+                    <div class="monobank-installment-options">
+                        <div class="installment-title"><?= $escaper->escapeHtml(__('Choose payment plan:')) ?></div>
+                        <div class="installment-options-list">
+                            <?php foreach ($block->getInstallmentOptions() as $option): ?>
+                                <label class="installment-option" data-parts="<?= $escaper->escapeHtmlAttr($option['parts']) ?>">
+                                    <input type="radio"
+                                           name="monobank_installment_parts"
+                                           value="<?= $escaper->escapeHtmlAttr($option['parts']) ?>"
+                                        <?= $option['parts'] == $block->getMinInstallments() ? 'checked="checked"' : '' ?>>
+                                    <div class="option-content">
+                                        <div class="option-main">
+                                            <span class="parts-count">
+                                                <?= $escaper->escapeHtml($option['parts']) ?> <?= $escaper->escapeHtml(__('payments')) ?>
+                                            </span>
+                                            <span class="monthly-payment">
+                                                <?= $escaper->escapeHtml($option['formatted_payment']) ?>/<?= $escaper->escapeHtml(__('month')) ?>
+                                            </span>
+                                        </div>
+                                        <div class="option-details">
+                                            <span class="first-payment"><?= $escaper->escapeHtml(__('First payment today')) ?></span>
+                                        </div>
+                                    </div>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="monobank-modal-footer">
+                    <button type="button" class="action secondary monobank-modal-cancel">
+                        <?= $escaper->escapeHtml(__('Cancel')) ?>
+                    </button>
+                    <button type="button" class="action primary monobank-apply-installments">
+                        <?= $escaper->escapeHtml(__('Add to Cart with Installments')) ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

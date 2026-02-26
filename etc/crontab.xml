@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="kozar_monobank_installments_check_pending"
+             instance="Kozar\MonobankInstallments\Cron\CheckPendingOrders"
+             method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+
+        <job name="kozar_monobank_installments_reject_canceled"
+             instance="Kozar\MonobankInstallments\Cron\RejectCanceledOrders"
+             method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+
+        <job name="kozar_monobank_installments_cancel_old_pending"
+             instance="Kozar\MonobankInstallments\Cron\CancelOldPendingOrders"
+             method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+    </group>
+</config>

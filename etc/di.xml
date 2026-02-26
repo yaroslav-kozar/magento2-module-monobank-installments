@@ -1,0 +1,215 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Kozar\MonobankInstallments\Model\Method\InstallmentAdapter">
+        <arguments>
+            <argument name="code" xsi:type="string">monobank_installments</argument>
+            <argument name="formBlockType" xsi:type="string">Magento\Payment\Block\Form</argument>
+            <argument name="infoBlockType" xsi:type="string">MonobankInstallmentsInfoBlockType</argument>
+            <argument name="valueHandlerPool" xsi:type="object">MonobankInstallmentsValueHandlerPool</argument>
+            <argument name="validatorPool" xsi:type="object">MonobankInstallmentsValidatorPool</argument>
+            <argument name="commandPool" xsi:type="object">MonobankInstallmentsCommandPool</argument>
+        </arguments>
+    </type>
+
+    <virtualType name="MonobankInstallmentsValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">MonobankInstallmentsConfigValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsConfigValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">MonobankInstallmentsConfig</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsConfig" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="string">monobank_installments</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsInfoBlockType" type="Kozar\MonobankInstallments\Block\Payment\ConfigurableInstallmentsInfo">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="pathPattern" xsi:type="string">payment/%s/%s</item>
+                <item name="methodCode" xsi:type="string">monobank_installments</item>
+                <item name="labelMapper" xsi:type="array">
+                    <item name="monobank_installment_parts" xsi:type="string" translatable="true">Кількість платежів</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsValidatorPool" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">MonobankInstallmentsCountryValidator</item>
+                <item name="currency" xsi:type="string">MonobankInstallmentsCurrencyValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsCountryValidator" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">MonobankInstallmentsConfig</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsCurrencyValidator" type="Kozar\MonobankInstallments\Gateway\Validator\CurrencyValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">MonobankInstallmentsConfig</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsCommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="order" xsi:type="string">MonobankInstallmentsOrderCommand</item>
+                <item name="confirm" xsi:type="string">MonobankInstallmentsConfirmCommand</item>
+                <item name="reject" xsi:type="string">MonobankInstallmentsRejectCommand</item>
+                <item name="check_state" xsi:type="string">MonobankInstallmentsCheckPaidCommand</item>
+                <item name="refund" xsi:type="string">MonobankInstallmentsRefundCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+
+    <virtualType name="MonobankInstallmentsOrderCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">MonobankInstallmentsOrderRequest</argument>
+            <argument name="transferFactory" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\Client</argument>
+            <argument name="handler" xsi:type="object">Kozar\MonobankInstallments\Gateway\Response\OrderHandler</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MonobankInstallmentsOrderRequest" type="Magento\Payment\Gateway\Request\BuilderComposite">
+        <arguments>
+            <argument name="builders" xsi:type="array">
+                <item name="transaction" xsi:type="string">
+                    Kozar\MonobankInstallments\Gateway\Request\CreateOrderRequest
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Confirm Command -->
+    <virtualType name="MonobankInstallmentsConfirmCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Kozar\MonobankInstallments\Gateway\Request\ConfirmOrderRequest</argument>
+            <argument name="transferFactory" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\Client</argument>
+            <argument name="handler" xsi:type="object">Kozar\MonobankInstallments\Gateway\Response\ConfirmOrderHandler</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Reject Command -->
+    <virtualType name="MonobankInstallmentsRejectCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Kozar\MonobankInstallments\Gateway\Request\RejectOrderRequest</argument>
+            <argument name="transferFactory" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\Client</argument>
+            <argument name="handler" xsi:type="object">Kozar\MonobankInstallments\Gateway\Response\RejectOrderHandler</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Check State Command (polls /api/order/state for pending orders) -->
+    <virtualType name="MonobankInstallmentsCheckPaidCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Kozar\MonobankInstallments\Gateway\Request\CheckPaidRequest</argument>
+            <argument name="transferFactory" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\Client</argument>
+            <argument name="handler" xsi:type="object">Kozar\MonobankInstallments\Gateway\Response\CheckPaidHandler</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Refund Command -->
+    <virtualType name="MonobankInstallmentsRefundCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Kozar\MonobankInstallments\Gateway\Request\ReturnRequest</argument>
+            <argument name="transferFactory" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\TransferFactory</argument>
+            <argument name="client" xsi:type="object">Kozar\MonobankInstallments\Gateway\Http\Client</argument>
+            <argument name="handler" xsi:type="object">Kozar\MonobankInstallments\Gateway\Response\ReturnHandler</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="payment/monobank_installments/store_id" xsi:type="string">1</item>
+                <item name="payment/monobank_installments/secret_key" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <preference for="Kozar\MonobankInstallments\Api\WebhookInterface"
+                type="Kozar\MonobankInstallments\Model\Webhook\StatusCallback"/>
+
+    <type name="Kozar\MonobankInstallments\Model\Webhook\StatusCommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="SUCCESS" xsi:type="object">Kozar\MonobankInstallments\Model\Webhook\Status\Success</item>
+                <item name="FAIL" xsi:type="object">Kozar\MonobankInstallments\Model\Webhook\Status\Fail</item>
+                <item name="IN_PROCESS" xsi:type="object">Kozar\MonobankInstallments\Model\Webhook\Status\InProcess</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Kozar\MonobankInstallments\Cron\CheckPendingOrders">
+        <arguments>
+            <argument name="commandPool" xsi:type="object">MonobankInstallmentsCommandPool</argument>
+        </arguments>
+    </type>
+    <type name="Kozar\MonobankInstallments\Cron\RejectCanceledOrders">
+        <arguments>
+            <argument name="commandPool" xsi:type="object">MonobankInstallmentsCommandPool</argument>
+        </arguments>
+    </type>
+    <type name="Kozar\MonobankInstallments\Cron\CancelOldPendingOrders">
+        <arguments>
+            <argument name="commandPool" xsi:type="object">MonobankInstallmentsCommandPool</argument>
+        </arguments>
+    </type>
+    <type name="Kozar\MonobankInstallments\Controller\Adminhtml\Order\Confirm">
+        <arguments>
+            <argument name="commandPool" xsi:type="object">MonobankInstallmentsCommandPool</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Sales\Block\Adminhtml\Order\View">
+        <plugin name="Kozar_MonobankInstallments::monobank_installments_confirm_button"
+                type="Kozar\MonobankInstallments\Plugin\Sales\Block\Adminhtml\Order\ViewPlugin"/>
+    </type>
+
+    <type name="Kozar\MonobankInstallments\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+    <type name="Kozar\MonobankInstallments\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">Monobank_Installments</argument>
+            <argument name="handlers"  xsi:type="array">
+                <item name="system" xsi:type="object">Kozar\MonobankInstallments\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Kozar\MonobankInstallments\Model\Helper\General">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Sales\Model\Order\Payment">
+        <plugin name="Kozar_MonobankInstallments::unset_transaction_order_comment"
+                type="Kozar\MonobankInstallments\Plugin\Model\Payment\PaymentPlugin"/>
+    </type>
+
+    <type name="Magento\Sales\Model\Order">
+        <plugin name="Kozar_MonobankInstallments::suppress_refund_auto_comment"
+                type="Kozar\MonobankInstallments\Plugin\Model\Order\OrderPlugin"/>
+    </type>
+</config>
